@@ -12,7 +12,7 @@ BinBuffer pdReadBinFile
     if(!file)
     {
         PD_ERROR("failed to open file for reading: '%s'", filepath);
-        goto error;
+        return (BinBuffer){0};
     }
 
     fseek(file, 0, SEEK_END);
@@ -23,14 +23,14 @@ BinBuffer pdReadBinFile
     if(!fileBuf)
     {
         PD_ERROR("failed to allocate fileBuf of size %"PRIu64, filesize);
-        goto error;
+        return (BinBuffer){0};
     }
 
     if(fread(fileBuf, 1, filesize, file) != filesize)
     {
         PD_ERROR("failed to read entire file into fileBuf.");
         fclose(file);
-        goto error;
+        return (BinBuffer){0};
     }
     fclose(file);
 
@@ -38,7 +38,4 @@ BinBuffer pdReadBinFile
     buf.data = fileBuf;
     buf.size = filesize;
     return buf;
-
-error:
-    return (BinBuffer){0};
 }

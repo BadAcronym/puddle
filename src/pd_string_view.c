@@ -368,26 +368,30 @@ u08 pdSVSame
 
 u08 pdSVIsSubstr
 (
-    StringView first,
-    StringView second
+    StringView substr,
+    StringView string
 ){
-    if((first.data == second.data) || (first.size == 0 && second.size == 0))
+    if((substr.data == string.data) && (substr.size == string.size))
+    {
+        return SV_SAME;
+    }
+    else if(substr.size == 0 && string.size == 0)
     {
         return SV_SAME;
     }
 
-    for(size i = 0; i < second.size; ++i)
+    for(size i = 0; i < string.size; ++i)
     {
         size j = 0;
-        for(; j < first.size; ++j)
+        for(; j < substr.size; ++j)
         {
-            if(second.data[i + j] != first.data[j])
+            if(string.data[i + j] != substr.data[j])
             {
                 break;
             }
         }
 
-        if(j == first.size)
+        if(j == substr.size)
         {
             return SV_IS_SUBSTR;
         }

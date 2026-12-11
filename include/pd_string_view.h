@@ -157,13 +157,13 @@ u08 pdSVSame
 );
 
 // Will return:
-// 0: `SV_DIFFERENT`, if the `first` string is `not` included in the `second` string.
+// 0: `SV_DIFFERENT`, if `substr` string is `not` included in `string`.
 // 1: `SV_SAME`, if the stringviews have the same content and are the same length.
-// 2: `SV_IS_SUBSTR`, if the `first` string is `fully` included in the `second` string.
+// 2: `SV_IS_SUBSTR`, if `substr` string is `fully` included in `string`.
 u08 pdSVIsSubstr
 (
-    StringView first,
-    StringView second
+    StringView substr,
+    StringView string
 );
 
 // Will return a pointer to the start of the first occurrence of `pattern` inside `sv`,

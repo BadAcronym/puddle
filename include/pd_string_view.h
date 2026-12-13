@@ -207,7 +207,7 @@ u32 pdSVCountByDelim
     char       delim
 );
 
-// will return `SV_LESSER` (1) if the first sv is alphabetically lesser to the
+// will return `SV_LESSER` (1) if the first sv is lexicographically lesser to the
 // second, `SV_GREATER` (0) if it isn't.
 u08 pdSVIsLesser
 (
@@ -215,7 +215,7 @@ u08 pdSVIsLesser
     StringView second
 );
 
-// Will sort the given StringView in alphabetical order, respecting the delimiter
+// Will sort the given StringView in lexicographical order, respecting the delimiter
 // given: `"hello;test;path;123"` -> `"123;hello;path;test"`.
 // Will return the resulting, sorted string into `buf`, which needs to be at least as
 // big as `sv.size + 1`.

@@ -572,28 +572,8 @@ u08 pdSVIsLesser
         return SV_GREATER;
     }
 
-    for(u32 i = 0; i < first.size && second.size; ++i)
-    {
-        if(first.data[i] < second.data[i])
-        {
-            return SV_LESSER;
-        }
-        else if(second.data[i] < first.data[i])
-        {
-            return SV_GREATER;
-        }
-
-        if(i == first.size - 1 && first.size < second.size)
-        {
-            return SV_LESSER;
-        }
-        else if(i == second.size - 1 && second.size < first.size)
-        {
-            return SV_GREATER;
-        }
-    }
-
-    return SV_LESSER;
+    size min = first.size < second.size ? first.size : second.size;
+    return memcmp(first.data, second.data, min) < 0;
 }
 
 void pdSVSortByDelim

@@ -149,4 +149,38 @@ do                                                                              
 }                                                                                      \
 while(0)                                                                               \
 
+#define pdArrSortStructs(arr, member)                                                  \
+do                                                                                     \
+{                                                                                      \
+    if(!arr || !pdArrSize(arr))                                                        \
+    {                                                                                  \
+        break;                                                                         \
+    }                                                                                  \
+                                                                                       \
+    size N = pdArrSize(arr);                                                           \
+                                                                                       \
+    for(size i = 0; i < N - 1; ++i)                                                    \
+    {                                                                                  \
+        bool swapped = false;                                                          \
+                                                                                       \
+        for(size j = 0; j < N - i - 1; ++j)                                            \
+        {                                                                              \
+            if(arr[j].member > arr[j + 1].member)                                      \
+            {                                                                          \
+                pdArrPush(arr, arr[j]);                                                \
+                memcpy(&arr[j], &arr[j + 1], sizeof(*arr));                            \
+                arr[j + 1] = arr[N];                                                   \
+                --pdArrSize(arr);                                                      \
+                swapped = true;                                                        \
+            }                                                                          \
+        }                                                                              \
+                                                                                       \
+        if(!swapped)                                                                   \
+        {                                                                              \
+            break;                                                                     \
+        }                                                                              \
+    }                                                                                  \
+}                                                                                      \
+while(0)                                                                               \
+
 #endif

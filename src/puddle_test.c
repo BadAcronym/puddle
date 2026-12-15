@@ -642,7 +642,7 @@ int main
     }
     if(!failed)
     {
-        PD_SUCCESS("passed pdPushArr with f32.");
+        PD_SUCCESS("passed pdArrPush with f32.");
     }
     pdArrFree(arrF32);
 
@@ -672,7 +672,7 @@ int main
     }
     if(!failed)
     {
-        PD_SUCCESS("passed pdPushArr with u32.");
+        PD_SUCCESS("passed pdArrPush with u32.");
     }
 
     pdArrSort(arrU32);
@@ -690,10 +690,72 @@ int main
     }
     if(!failed)
     {
-        PD_SUCCESS("passed pdPushArr with u32.");
+        PD_SUCCESS("passed pdArrSort with u32.");
+    }
+
+    ArrayHeader testStructs[7];
+    testStructs[0].size = 10;
+    testStructs[0].cap  = 15;
+    testStructs[1].size = 1095;
+    testStructs[1].cap  = 1095;
+    testStructs[2].size = 65535;
+    testStructs[2].cap  = 109580;
+    testStructs[3].size = 1;
+    testStructs[3].cap  = 5;
+    testStructs[4].size = 16;
+    testStructs[4].cap  = 32;
+    testStructs[5].size = 1;
+    testStructs[5].cap  = 60;
+    testStructs[6].size = 5;
+    testStructs[6].cap  = 16;
+
+    pdArr(ArrayHeader) arrArr = 0;
+    pdArrReserve(arrArr, 7);
+    for(u32 i = 0; i < 7; ++i)
+    {
+        pdArrPush(arrArr, testStructs[i]);
+    }
+
+    pdArrSortStructs(arrArr, size);
+
+    failed = 0;
+    for(u32 i = 1; i < pdArrSize(arrArr); ++i)
+    {
+        if(arrArr[i].size < arrArr[i - 1].size)
+        {
+            PD_FAIL("pdArrSort with type ArrayHeader.size: %"PRIu64
+                    " is smaller than %"PRIu64".\n",
+                    arrArr[i].size, arrArr[i - 1].size);
+            ++numFailed;
+            failed = 1;
+        }
+    }
+    if(!failed)
+    {
+        PD_SUCCESS("passed pdArrSortStructs with ArrayHeader.size.");
+    }
+
+    pdArrSortStructs(arrArr, cap);
+
+    failed = 0;
+    for(u32 i = 1; i < pdArrSize(arrArr); ++i)
+    {
+        if(arrArr[i].cap < arrArr[i - 1].cap)
+        {
+            PD_FAIL("pdArrSort with type ArrayHeader.cap: %"PRIu64
+                    " is smaller than %"PRIu64".\n",
+                    arrArr[i].cap, arrArr[i - 1].cap);
+            ++numFailed;
+            failed = 1;
+        }
+    }
+    if(!failed)
+    {
+        PD_SUCCESS("passed pdArrSortStructs with ArrayHeader.cap.");
     }
 
     pdArrFree(arrU32);
+    pdArrFree(arrArr);
 
     if(numFailed)
     {

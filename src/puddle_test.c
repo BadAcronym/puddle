@@ -674,6 +674,25 @@ int main
     {
         PD_SUCCESS("passed pdPushArr with u32.");
     }
+
+    pdArrSort(arrU32);
+
+    failed = 0;
+    for(u32 i = 1; i < pdArrSize(arrU32); ++i)
+    {
+        if(arrU32[i] < arrU32[i - 1])
+        {
+            PD_FAIL("pdArrSort with type u32: %"PRIu32" is smaller than %"PRIu32".\n",
+                    arrU32[i], arrU32[i - 1]);
+            ++numFailed;
+            failed = 1;
+        }
+    }
+    if(!failed)
+    {
+        PD_SUCCESS("passed pdPushArr with u32.");
+    }
+
     pdArrFree(arrU32);
 
     if(numFailed)

@@ -1,4 +1,5 @@
 #include "pd_path.h"
+#include "pd_queue.h"
 #include "pd_dyn_arr.h"
 #include "pd_int_types.h"
 #include "pd_string_view.h"
@@ -754,8 +755,59 @@ int main
         PD_SUCCESS("passed pdArrSortStructs with ArrayHeader.cap.");
     }
 
+    pdQueue(u32) qU32 = 0;
+    pdQueuePush(qU32, 12);
+    pdQueuePush(qU32, 12935);
+    pdQueuePush(qU32, 1092786);
+    pdQueuePush(qU32, 1);
+
+    u32 testReturn1 = 0;
+    u32 testReturn2 = 0;
+    pdQueuePop(qU32, testReturn1);
+    pdQueuePop(qU32, testReturn2);
+
+    if(testReturn1 != 12 || testReturn2 != 12935)
+    {
+        PD_FAIL("pdQueuePop with type u32. expected: %"PRIu32", got: %"PRIu32,
+                12, testReturn1);
+        PD_FAIL("pdQueuePop with type u32. expected: %"PRIu32", got: %"PRIu32,
+                12935, testReturn2);
+    }
+    else
+    {
+        PD_SUCCESS("passed pdQueuePop with type u32.");
+    }
+
+    QueueHeader struct1 = { .size = 25, .cap = 50 };
+    QueueHeader struct2 = { .size = 12, .cap = 13 };
+    QueueHeader struct3 = { .size = 24, .cap = 24 };
+    QueueHeader struct4 = { .size = 512, .cap = 1024 };
+
+    pdQueue(QueueHeader) qStruct = 0;
+    pdQueuePush(qStruct, struct1);
+    pdQueuePush(qStruct, struct2);
+    pdQueuePush(qStruct, struct3);
+    pdQueuePush(qStruct, struct4);
+
+    QueueHeader return1;
+    QueueHeader return2;
+    pdQueuePop(qStruct, return1);
+    pdQueuePop(qStruct, return2);
+
+    if(return1.cap != struct1.cap)
+    {
+        PD_FAIL("pdQueuePop with type QueueHeader. expected: %"PRIu64", got: %"PRIu64,
+                struct1.cap, return1.cap);
+    }
+    else
+    {
+        PD_SUCCESS("passed pdQueuePop with type QueueHeader.");
+    }
+
     pdArrFree(arrU32);
     pdArrFree(arrArr);
+    pdQueueFree(qU32);
+    pdQueueFree(qStruct);
 
     if(numFailed)
     {

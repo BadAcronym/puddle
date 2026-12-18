@@ -98,7 +98,7 @@ do                                                                              
         break;                                                                         \
     }                                                                                  \
                                                                                        \
-    retVal = *stack[pdStackSize(stack) - 1];                                           \
+    retVal = stack[pdStackSize(stack) - 1];                                            \
     --pdStackSize(stack);                                                              \
 }                                                                                      \
 while(0)                                                                               \

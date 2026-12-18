@@ -1,4 +1,5 @@
 #include "pd_path.h"
+#include "pd_stack.h"
 #include "pd_queue.h"
 #include "pd_dyn_arr.h"
 #include "pd_int_types.h"
@@ -804,10 +805,61 @@ int main
         PD_SUCCESS("passed pdQueuePop with type QueueHeader.");
     }
 
+    pdStack(u32) sU32 = 0;
+    pdStackPush(sU32, 12);
+    pdStackPush(sU32, 12935);
+    pdStackPush(sU32, 1092786);
+    pdStackPush(sU32, 1);
+
+    testReturn1 = 0;
+    testReturn2 = 0;
+    pdStackPop(sU32, testReturn1);
+    pdStackPop(sU32, testReturn2);
+
+    if(testReturn1 != 1 || testReturn2 != 1092786)
+    {
+        PD_FAIL("pdStackPop with type u32. expected: %"PRIu32", got: %"PRIu32,
+                1, testReturn1);
+        PD_FAIL("pdStackPop with type u32. expected: %"PRIu32", got: %"PRIu32,
+                1092786, testReturn2);
+    }
+    else
+    {
+        PD_SUCCESS("passed pdStackPop with type u32.");
+    }
+
+    StackHeader stackStruct1 = { .size = 25, .cap = 50 };
+    StackHeader stackStruct2 = { .size = 12, .cap = 13 };
+    StackHeader stackStruct3 = { .size = 24, .cap = 24 };
+    StackHeader stackStruct4 = { .size = 512, .cap = 1024 };
+
+    pdStack(StackHeader) sStruct = 0;
+    pdStackPush(sStruct, stackStruct1);
+    pdStackPush(sStruct, stackStruct2);
+    pdStackPush(sStruct, stackStruct3);
+    pdStackPush(sStruct, stackStruct4);
+
+    StackHeader sReturn1;
+    StackHeader sReturn2;
+    pdStackPop(sStruct, sReturn1);
+    pdStackPop(sStruct, sReturn2);
+
+    if(sReturn1.cap != stackStruct4.cap)
+    {
+        PD_FAIL("pdStackPop with type StackHeader. expected: %"PRIu64", got: %"PRIu64,
+                stackStruct1.cap, return1.cap);
+    }
+    else
+    {
+        PD_SUCCESS("passed pdStackPop with type StackHeader.");
+    }
+
     pdArrFree(arrU32);
     pdArrFree(arrArr);
     pdQueueFree(qU32);
     pdQueueFree(qStruct);
+    pdStackFree(sU32);
+    pdStackFree(sStruct);
 
     if(numFailed)
     {

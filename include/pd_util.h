@@ -1,5 +1,5 @@
-#ifndef PD_UTIL_H
-#define PD_UTIL_H
+#ifndef PUDDLE_UTIL_H
+#define PUDDLE_UTIL_H
 
 #include "pd_int_types.h"
 

@@ -1,5 +1,5 @@
-#ifndef PD_DYNARR_H
-#define PD_DYNARR_H
+#ifndef PUDDLE_DYNARR_H
+#define PUDDLE_DYNARR_H
 
 #include "pd_int_types.h"
 

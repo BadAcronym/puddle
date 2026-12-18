@@ -1,5 +1,5 @@
-#ifndef PUDDLE_PRINT_MACROS
-#define PUDDLE_PRINT_MACROS
+#ifndef PUDDLE_PRINT_MACROS_H
+#define PUDDLE_PRINT_MACROS_H
 
 #include <stdio.h>
 #include <stdlib.h>

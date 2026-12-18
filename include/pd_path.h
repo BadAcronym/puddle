@@ -1,5 +1,5 @@
-#ifndef PD_PATH_H
-#define PD_PATH_H
+#ifndef PUDDLE_PATH_H
+#define PUDDLE_PATH_H
 
 #include <inttypes.h>
 

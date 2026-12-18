@@ -1,5 +1,5 @@
-#ifndef STRING_VIEW_H
-#define STRING_VIEW_H
+#ifndef PUDDLE_STRING_VIEW_H
+#define PUDDLE_STRING_VIEW_H
 
 #include "pd_int_types.h"
 

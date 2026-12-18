@@ -46,14 +46,14 @@ do                                                                              
     }                                                                                  \
                                                                                        \
     ArrayHeader *header = 0;                                                           \
-    u08         init    = 0;                                                           \
+    bool        init    = false;                                                       \
     if(arr)                                                                            \
     {                                                                                  \
         header = pdArrHeader(arr);                                                     \
     }                                                                                  \
     else                                                                               \
     {                                                                                  \
-        init = 1;                                                                      \
+        init = true;                                                                   \
     }                                                                                  \
                                                                                        \
     size alloc = (requested);                                                          \

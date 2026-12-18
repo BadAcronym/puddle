@@ -36,20 +36,20 @@ while(0);                                                                       
 #define pdQueueReserve(queue, requested)                                               \
 do                                                                                     \
 {                                                                                      \
-    if(queue && (requested) <= pdQueueCap(queue))                                            \
+    if(queue && (requested) <= pdQueueCap(queue))                                      \
     {                                                                                  \
         break;                                                                         \
     }                                                                                  \
                                                                                        \
     QueueHeader *header = 0;                                                           \
-    u08         init    = 0;                                                           \
+    bool        init    = false;                                                       \
     if(queue)                                                                          \
     {                                                                                  \
         header = pdQueueHeader(queue);                                                 \
     }                                                                                  \
     else                                                                               \
     {                                                                                  \
-        init = 1;                                                                      \
+        init = true;                                                                   \
     }                                                                                  \
                                                                                        \
     size alloc = (requested);                                                          \

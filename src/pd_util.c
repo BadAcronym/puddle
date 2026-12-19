@@ -39,3 +39,22 @@ BinBuffer pdReadBinFile
     buf.size = filesize;
     return buf;
 }
+
+void pdBBFree
+(
+    BinBuffer *bb
+){
+    if(!bb)
+    {
+        return;
+    }
+
+    if(bb->mallocd && bb->data)
+    {
+        free((void*)bb->data);
+    }
+
+    bb->data    = 0;
+    bb->size    = 0;
+    bb->mallocd = false;
+}

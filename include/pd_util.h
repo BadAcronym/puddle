@@ -5,10 +5,12 @@
 
 // just a short-hand for returning a file via `pdReadBinFile()`, really.
 // represents a pointer to the start of a file's data and the final length.
+// Think about it as a StringView, but it's not a string.
 typedef struct BB
 {
     u08  *data;
     size size;
+    bool mallocd;
 }
 BinBuffer;
 
@@ -17,6 +19,11 @@ BinBuffer;
 BinBuffer pdReadBinFile
 (
     const char *filepath
+);
+
+void pdBBFree
+(
+    BinBuffer *bb
 );
 
 #endif

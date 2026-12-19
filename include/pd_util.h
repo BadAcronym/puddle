@@ -21,6 +21,11 @@ BinBuffer pdReadBinFile
     const char *filepath
 );
 
+BinBuffer pdBBCpy
+(
+    BinBuffer bb
+);
+
 void pdBBFree
 (
     BinBuffer *bb

@@ -1,7 +1,7 @@
 #include "pd_util.h"
 #include "pd_print_macros.h"
 
-#include <stdio.h>
+#include <memory.h>
 #include <inttypes.h>
 
 BinBuffer pdReadBinFile
@@ -38,6 +38,24 @@ BinBuffer pdReadBinFile
     buf.data = fileBuf;
     buf.size = filesize;
     return buf;
+}
+
+BinBuffer pdBBCpy
+(
+    BinBuffer bb
+){
+    PD_ASSERT(bb.data, "passed nullptr as bb.data.");
+
+    u08 *buf = (u08*)malloc(bb.size);
+
+    memcpy(buf, bb.data, bb.size);
+
+    return(BinBuffer)
+    {
+        .data    = buf,
+        .size    = bb.size,
+        .mallocd = true
+    };
 }
 
 void pdBBFree

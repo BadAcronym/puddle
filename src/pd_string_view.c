@@ -1,9 +1,8 @@
 #include "pd_string_view.h"
 #include "pd_print_macros.h"
 
-#include <inttypes.h>
-
 #include <memory.h>
+#include <inttypes.h>
 
 void pdSVFree
 (

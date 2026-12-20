@@ -16,7 +16,7 @@ BinBuffer;
 
 // will read an entire file into buf and return a BinBuffer with the corresponding
 // size. you will need to free the returned BinBuffer's data pointer yourself.
-BinBuffer pdReadBinFile
+BinBuffer pdBBReadFile
 (
     const char *filepath
 );

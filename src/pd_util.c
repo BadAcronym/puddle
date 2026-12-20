@@ -4,7 +4,7 @@
 #include <memory.h>
 #include <inttypes.h>
 
-BinBuffer pdReadBinFile
+BinBuffer pdBBReadFile
 (
     const char *filepath
 ){

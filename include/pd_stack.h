@@ -15,9 +15,9 @@ StackHeader;
 // take care to declare 0, not some garbage pointer.
 #define pdStack(type) type *
 
-#define pdStackHeader(arr) ((StackHeader*)arr - 1)
-#define pdStackSize(arr) (pdStackHeader(arr)->size)
-#define pdStackCap(arr)  (pdStackHeader(arr)->cap)
+#define pdStackHeader(stack) ((StackHeader*)stack - 1)
+#define pdStackSize(stack) (pdStackHeader(stack)->size)
+#define pdStackCap(stack)  (pdStackHeader(stack)->cap)
 
 #define pdStackFree(stack)                                                             \
 do                                                                                     \
@@ -28,6 +28,7 @@ do                                                                              
     }                                                                                  \
                                                                                        \
     free(pdStackHeader(stack));                                                        \
+    stack = 0;                                                                         \
 }                                                                                      \
 while(0);                                                                              \
 
@@ -121,10 +122,10 @@ do                                                                              
         {                                                                              \
             if(stack[j] > stack[j + 1])                                                \
             {                                                                          \
-                pdStackPush(stack, stack[j]);                                          \
-                memcpy(&stack[j], &stack[j + 1], sizeof(*stack));                      \
-                stack[j + 1] = stack[N];                                               \
-                --pdStackSize(stack);                                                  \
+                u08 tmp[sizeof(*stack)];                                               \
+                memcpy(tmp,           &stack[j],     sizeof(*stack));                  \
+                memcpy(&stack[j],     &stack[j + 1], sizeof(*stack));                  \
+                memcpy(&stack[j + 1], tmp,           sizeof(*stack));                  \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \
@@ -155,10 +156,10 @@ do                                                                              
         {                                                                              \
             if(stack[j].member > stack[j + 1].member)                                  \
             {                                                                          \
-                pdStackPush(stack, stack[j]);                                          \
-                memcpy(&stack[j], &stack[j + 1], sizeof(*stack));                      \
-                stack[j + 1] = stack[N];                                               \
-                --pdStackSize(stack);                                                  \
+                u08 tmp[sizeof(*stack)];                                               \
+                memcpy(tmp,         &stack[j],     sizeof(*stack));                    \
+                memcpy(&stack[j],     &stack[j + 1], sizeof(*stack));                  \
+                memcpy(&stack[j + 1], tmp,         sizeof(*stack));                    \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \

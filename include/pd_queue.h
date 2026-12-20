@@ -15,9 +15,9 @@ QueueHeader;
 // take care to declare 0, not some garbage pointer.
 #define pdQueue(type) type *
 
-#define pdQueueHeader(arr) ((QueueHeader*)arr - 1)
-#define pdQueueSize(arr) (pdQueueHeader(arr)->size)
-#define pdQueueCap(arr)  (pdQueueHeader(arr)->cap)
+#define pdQueueHeader(q) ((QueueHeader*)q - 1)
+#define pdQueueSize(q) (pdQueueHeader(q)->size)
+#define pdQueueCap(q)  (pdQueueHeader(q)->cap)
 
 #define pdQueueFree(queue)                                                             \
 do                                                                                     \
@@ -28,6 +28,7 @@ do                                                                              
     }                                                                                  \
                                                                                        \
     free(pdQueueHeader(queue));                                                        \
+    queue = 0;                                                                         \
 }                                                                                      \
 while(0);                                                                              \
 
@@ -124,10 +125,10 @@ do                                                                              
         {                                                                              \
             if(queue[j] > queue[j + 1])                                                \
             {                                                                          \
-                pdQueuePush(queue, queue[j]);                                                \
-                memcpy(&queue[j], &queue[j + 1], sizeof(*queue));                            \
-                queue[j + 1] = queue[N];                                               \
-                --pdQueueSize(queue);                                                  \
+                u08 tmp[sizeof(*queue)];                                               \
+                memcpy(tmp,           &queue[j],     sizeof(*queue));                  \
+                memcpy(&queue[j],     &queue[j + 1], sizeof(*queue));                  \
+                memcpy(&queue[j + 1], tmp,           sizeof(*queue));                  \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \
@@ -143,7 +144,7 @@ while(0)                                                                        
 #define pdQueueSortStructs(queue, member)                                              \
 do                                                                                     \
 {                                                                                      \
-    if(!queue || !pdQueueSize(queue))                                                        \
+    if(!queue || !pdQueueSize(queue))                                                  \
     {                                                                                  \
         break;                                                                         \
     }                                                                                  \
@@ -158,10 +159,10 @@ do                                                                              
         {                                                                              \
             if(queue[j].member > queue[j + 1].member)                                  \
             {                                                                          \
-                pdQueuePush(queue, queue[j]);                                                \
-                memcpy(&queue[j], &queue[j + 1], sizeof(*queue));                            \
-                queue[j + 1] = queue[N];                                               \
-                --pdQueueSize(queue);                                                  \
+                u08 tmp[sizeof(*queue)];                                               \
+                memcpy(tmp,           &queue[j],     sizeof(*queue));                  \
+                memcpy(&queue[j],     &queue[j + 1], sizeof(*queue));                  \
+                memcpy(&queue[j + 1], tmp,           sizeof(*queue));                  \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \

@@ -32,6 +32,7 @@ do                                                                              
     }                                                                                  \
                                                                                        \
     free(pdArrHeader(arr));                                                            \
+    arr = 0;                                                                           \
 }                                                                                      \
 while(0);                                                                              \
 
@@ -133,10 +134,10 @@ do                                                                              
         {                                                                              \
             if(arr[j] > arr[j + 1])                                                    \
             {                                                                          \
-                pdArrPush(arr, arr[j]);                                                \
-                memcpy(&arr[j], &arr[j + 1], sizeof(*arr));                            \
-                arr[j + 1] = arr[N];                                                   \
-                --pdArrSize(arr);                                                      \
+                u08 tmp[sizeof(*arr)];                                                 \
+                memcpy(tmp,         &arr[j],     sizeof(*arr));                        \
+                memcpy(&arr[j],     &arr[j + 1], sizeof(*arr));                        \
+                memcpy(&arr[j + 1], tmp,         sizeof(*arr));                        \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \
@@ -167,10 +168,10 @@ do                                                                              
         {                                                                              \
             if(arr[j].member > arr[j + 1].member)                                      \
             {                                                                          \
-                pdArrPush(arr, arr[j]);                                                \
-                memcpy(&arr[j], &arr[j + 1], sizeof(*arr));                            \
-                arr[j + 1] = arr[N];                                                   \
-                --pdArrSize(arr);                                                      \
+                u08 tmp[sizeof(*arr)];                                                 \
+                memcpy(tmp,         &arr[j],     sizeof(*arr));                        \
+                memcpy(&arr[j],     &arr[j + 1], sizeof(*arr));                        \
+                memcpy(&arr[j + 1], tmp,         sizeof(*arr));                        \
                 swapped = true;                                                        \
             }                                                                          \
         }                                                                              \
